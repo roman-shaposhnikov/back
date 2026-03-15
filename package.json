@@ -1,0 +1,14 @@
+{
+  "name": "monorepo",
+  "version": "0.0.0",
+  "type": "module",
+  "workspaces": [
+    "./packages/*"
+  ],
+  "devDependencies": {
+    "@types/node": "^24.0.8",
+    "tsconfig": "github:roman-shaposhnikov/tsconfig",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.2"
+  }
+}
