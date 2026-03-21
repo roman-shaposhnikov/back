@@ -1,0 +1,14 @@
+import * as z from "zod";
+
+const Config = z.object({
+  DB: z.enum(["postgresql", "sqlite"]),
+  DB_URL: z.string().nonempty(),
+})
+
+declare global {
+  namespace NodeJS {
+    interface ProcessEnv extends z.infer<typeof Config> {}
+  }
+}
+
+Config.parse(process.env)

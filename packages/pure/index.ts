@@ -1,10 +1,10 @@
 import { createServer } from "node:http"
-import { resolve } from "node:path"
 
-import { UsersSqliteDataSource } from "@monorepo/dal/users"
+import { Users  } from "@monorepo/dal"
 
-const dbUrl = resolve("local.db")
-const usersDS = UsersSqliteDataSource.withDbUrl(`file:${dbUrl}`);
+const { UsersPgDataSource } = Users
+
+const usersDS = UsersPgDataSource.withDbUrl(process.env.DB_URL);
 
 const hostname = '127.0.0.1';
 const port = 3000;

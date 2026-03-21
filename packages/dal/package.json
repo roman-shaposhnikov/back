@@ -5,9 +5,12 @@
   "dependencies": {
     "@libsql/client": "^0.17.0",
     "@monorepo/core": "^0.0.0",
-    "drizzle-orm": "^0.45.1"
+    "drizzle-orm": "^0.45.1",
+    "pg": "^8.20.0"
   },
   "devDependencies": {
-    "drizzle-kit": "^0.31.9"
+    "@types/pg": "^8.20.0",
+    "drizzle-kit": "^0.31.10",
+    "npm": "^11.12.0"
   }
 }

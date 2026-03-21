@@ -1,6 +1,7 @@
 {
   "extends": "tsconfig/tsconfig.base.json",
   "include": [
+    "init.ts",
     "packages/**/*.ts"
   ],
   "compilerOptions": {}

@@ -3,8 +3,8 @@ import type { LibSQLDatabase } from 'drizzle-orm/libsql';
 
 import type { User, Users } from '@monorepo/core/application/users';
 
-import { usersTable } from './schema';
-import { createSqliteDatabase } from "../sources/sqlite";
+import { usersTable } from '../../../sources/sqlite/schema';
+import { createSqliteDatabase } from "../../../sources/sqlite/db";
 
 export class UsersSqliteDataSource implements Users {
   #db: LibSQLDatabase;
@@ -25,13 +25,13 @@ export class UsersSqliteDataSource implements Users {
   }
 
   async add(name: string) {
-    const t = await this.#db.insert(usersTable).values({ name });
-    if (!t.lastInsertRowid) {
+    const [user] = await this.#db.insert(usersTable).values({ name }).returning({ id: usersTable.id });
+    if (!user) {
       // TODO: make custom error
       throw new Error('Failed to add user');
     }
     // TODO: think mb use id as BigInt
-    return new UserSqlite(this.#db, Number(t.lastInsertRowid));
+    return new UserSqlite(this.#db, user.id);
   }
 }
 
