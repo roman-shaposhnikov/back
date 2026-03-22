@@ -6,7 +6,7 @@ const { UsersPgDataSource } = Users
 
 const usersDS = UsersPgDataSource.withDbUrl(process.env.DB_URL);
 
-const hostname = '127.0.0.1';
+const hostname = '0.0.0.0';
 const port = 3000;
 
 const server = createServer(async (req, res) => {
@@ -35,6 +35,8 @@ const server = createServer(async (req, res) => {
   }
 });
 
-server.listen(port, hostname, () => {
-  console.log(`Server running at http://${hostname}:${port}/`);
-});
+export const startApp = () => {
+  server.listen(port, hostname, () => {
+    console.log(`Server running at http://${hostname}:${port}/`);
+  });
+}

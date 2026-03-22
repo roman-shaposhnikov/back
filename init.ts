@@ -11,4 +11,6 @@ declare global {
   }
 }
 
-Config.parse(process.env)
+export const checkEnv = () => {
+  Config.parse(process.env)
+}
