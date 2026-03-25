@@ -1,19 +1,20 @@
 FROM node:24 AS base
 WORKDIR /usr/local/app
 
-FROM base AS backend-dev
+FROM base AS deps
 COPY package.json package-lock.json ./
+COPY packages/core/package.json ./packages/core/
+COPY packages/dal/package.json ./packages/dal/
+COPY packages/pure/package.json ./packages/pure/
+
+FROM deps AS dev
 RUN npm ci
 COPY packages ./packages
 CMD ["npm", "run", "dev"]
 
-FROM base AS final
+FROM deps AS prod
 ENV NODE_ENV="production"
 
-COPY --from=backend-dev /usr/local/app/package.json /usr/local/app/package-lock.json ./
-COPY packages/core/package.json ./packages/core/
-COPY packages/dal/package.json ./packages/dal/
-COPY packages/pure/package.json ./packages/pure/
 RUN npm ci --omit=dev && \
     npm cache clean --force
 
